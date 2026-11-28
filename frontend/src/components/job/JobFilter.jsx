@@ -10,10 +10,13 @@ const JobFilter = ({
   experienceLevels = [],
 }) => {
   const handleDomainChange = (domain) => {
-    setFilters((prev) => ({
-      ...prev,
-      domain: prev.domain === domain ? '' : domain,
-    }));
+    setFilters((prev) => {
+      const exists = prev.domains.includes(domain);
+      const updated = exists
+        ? prev.domains.filter((d) => d !== domain)
+        : [...prev.domains, domain];
+      return { ...prev, domains: updated };
+    });
   };
 
   const handleLocationChange = (e) => {
@@ -41,7 +44,7 @@ const JobFilter = ({
   };
 
   const hasActiveFilters =
-    (filters.domain && filters.domain !== '') ||
+    (filters.domains && filters.domains.length > 0) ||
     filters.location !== '' ||
     filters.employmentTypes.length > 0 ||
     filters.experienceLevels.length > 0;
@@ -70,7 +73,7 @@ const JobFilter = ({
           </label>
           <div className="filter-checkbox-group">
             {domains.map((dom) => {
-              const isSelected = filters.domain === dom;
+              const isSelected = filters.domains && filters.domains.includes(dom);
               return (
                 <label
                   key={dom}
@@ -79,7 +82,7 @@ const JobFilter = ({
                 >
                   <input
                     type="checkbox"
-                    checked={isSelected}
+                    checked={!!isSelected}
                     onChange={() => handleDomainChange(dom)}
                   />
                   <span>{dom}</span>

@@ -25,7 +25,7 @@ const Jobs = () => {
 
   // Filter state
   const [filters, setFilters] = useState({
-    domain: '',
+    domains: [],
     location: '',
     employmentTypes: [],
     experienceLevels: [],
@@ -43,7 +43,7 @@ const Jobs = () => {
   const resetFilters = () => {
     setSearchTerm('');
     setFilters({
-      domain: '',
+      domains: [],
       location: '',
       employmentTypes: [],
       experienceLevels: [],
@@ -68,8 +68,11 @@ const Jobs = () => {
         }
       }
 
-      // Domain / Role Filter
-      if (filters.domain && job.domainRole && job.domainRole !== filters.domain) {
+      // Multi-Domain / Role Filter
+      if (
+        filters.domains.length > 0 &&
+        (!job.domainRole || !filters.domains.includes(job.domainRole))
+      ) {
         return false;
       }
 
@@ -139,6 +142,7 @@ const Jobs = () => {
               Showing <strong>{filteredJobs.length}</strong> of <strong>{jobs.length}</strong> open positions
             </span>
             {(searchTerm ||
+              filters.domains.length > 0 ||
               filters.location ||
               filters.employmentTypes.length > 0 ||
               filters.experienceLevels.length > 0) && (
