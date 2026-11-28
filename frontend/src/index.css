@@ -1,206 +1,184 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 html {
   scroll-behavior: smooth;
 }
 
 /* =============================================
-   NEXSTEP NEON GLASSMORPISM DESIGN SYSTEM TOKENS
+   TALENTPULSE INK DESIGN SYSTEM TOKENS
    ============================================= */
 :root,
 [data-theme="dark"] {
-  /* Brand Core Accents */
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-  --primary-light: rgba(124, 58, 237, 0.15);
-  --primary-border: rgba(168, 85, 247, 0.35);
-  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
-  --primary-gradient-hover: linear-gradient(135deg, #6d28d9 0%, #0891b2 100%);
-
-  /* Secondary & Accents */
-  --secondary: #f43f5e;
-  --secondary-hover: #e11d48;
-  --accent: #06b6d4;
-  --accent-cyan: #06b6d4;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-purple: #8b5cf6;
-
-  /* Role Accent Colors */
-  --student-accent: #06b6d4;
-  --recruiter-accent: #f59e0b;
-  --officer-accent: #8b5cf6;
-  --admin-accent: #ec4899;
+  /* Accent — slate blue, one per screen */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: rgba(59, 130, 246, 0.12);
+  --primary-border: rgba(59, 130, 246, 0.25);
 
   /* Status Colors */
-  --success-color: #10b981;
+  --success-color: #4cc38a;
   --warning-color: #f59e0b;
   --info-color: #3b82f6;
-  --error: #ef4444;
-  --error-bg: rgba(239, 68, 68, 0.15);
-  --error-border: rgba(239, 68, 68, 0.35);
+  --error: #e5484d;
+  --error-bg: rgba(229, 72, 77, 0.12);
+  --error-border: rgba(229, 72, 77, 0.25);
 
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.15);
-  --success-border: rgba(16, 185, 129, 0.35);
+  --success: #4cc38a;
+  --success-bg: rgba(76, 195, 138, 0.12);
+  --success-border: rgba(76, 195, 138, 0.25);
 
   --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.15);
-  --warning-border: rgba(245, 158, 11, 0.35);
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.25);
 
   --info: #3b82f6;
-  --info-bg: rgba(59, 130, 246, 0.15);
-  --info-border: rgba(59, 130, 246, 0.35);
+  --info-bg: rgba(59, 130, 246, 0.12);
+  --info-border: rgba(59, 130, 246, 0.25);
 
-  /* Dark Canvas & Surfaces */
-  --bg: #0a0118;
-  --bg-primary: #0a0118;
-  --bg-dark: #1a0b2e;
-  --bg-darker: #0d0221;
-  --bg-main: #0a0118;
-  --bg-subtle: #160d2b;
-  --surface: #1a0b2e;
-  --surface-card: #1a0b2e;
-  --surface-glass: rgba(139, 92, 246, 0.1);
+  /* Dark Ink Surface Ramp */
+  --bg: #0d0f14;
+  --bg-primary: #0d0f14;
+  --bg-dark: #0b0d12;
+  --bg-darker: #080a0e;
+  --bg-main: #0d0f14;
+  --bg-subtle: #11141c;
+  --surface: #11141c;
+  --surface-card: #11141c;
+  --surface-glass: rgba(238, 240, 245, 0.04);
 
-  /* Borders */
-  --border: rgba(168, 85, 247, 0.22);
-  --border-hover: rgba(168, 85, 247, 0.45);
-  --border-focus: #7c3aed;
+  /* Borders — quiet hairlines */
+  --border: rgba(238, 240, 245, 0.08);
+  --border-hover: rgba(238, 240, 245, 0.14);
+  --border-focus: #3b82f6;
 
-  /* Text Hierarchy */
-  --text-white: #ffffff;
-  --text-primary: #f0f9ff;
-  --text-gray: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-main: #ffffff;
-  --text-body: #cbd5e1;
-  --text-light: #94a3b8;
+  /* Text — three roles, ink ramp */
+  --text-white: #eef0f5;
+  --text-primary: #eef0f5;
+  --text-gray: #a3a9b8;
+  --text-muted: #7a8296;
+  --text-main: #eef0f5;
+  --text-body: #a3a9b8;
+  --text-light: #7a8296;
 
-  /* Glassmorphism Tokens */
-  --glass-bg: rgba(139, 92, 246, 0.08);
-  --glass-border: rgba(168, 85, 247, 0.25);
-  --glass-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.3);
-  --card-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
-  --card-border: rgba(168, 85, 247, 0.3);
-  --input-bg: rgba(139, 92, 246, 0.08);
-  --input-border: rgba(168, 85, 247, 0.35);
+  /* Surface tokens — no glass, no colored bg */
+  --glass-bg: #11141c;
+  --glass-border: rgba(238, 240, 245, 0.08);
+  --glass-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --card-bg: #11141c;
+  --card-border: rgba(238, 240, 245, 0.08);
+  --input-bg: #1a1e28;
+  --input-border: rgba(238, 240, 245, 0.10);
 
   /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.6);
-  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.7);
+  /* Shadows — neutral, no color */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.45);
 
-  /* Glow Shadows */
-  --glow-indigo: 0 8px 25px -5px rgba(124, 58, 237, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
-  --glow-emerald: 0 8px 25px -5px rgba(16, 185, 129, 0.4), 0 0 15px rgba(16, 185, 129, 0.2);
-  --glow-purple: 0 8px 25px -5px rgba(139, 92, 246, 0.5), 0 0 15px rgba(236, 72, 153, 0.3);
+  /* No glows */
+  --glow-indigo: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --glow-emerald: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --glow-purple: 0 2px 8px rgba(0, 0, 0, 0.3);
 
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
 }
 
 /* =============================================
    LIGHT THEME DESIGN SYSTEM TOKENS
    ============================================= */
 [data-theme="light"] {
-  /* Brand Core Accents */
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-  --primary-light: #f5f3ff;
-  --primary-border: #ddd6fe;
-  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
-  --primary-gradient-hover: linear-gradient(135deg, #6d28d9 0%, #0891b2 100%);
-
-  /* Secondary & Accents */
-  --secondary: #f43f5e;
-  --secondary-hover: #e11d48;
-  --accent: #06b6d4;
-  --accent-cyan: #06b6d4;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-purple: #8b5cf6;
-
-  /* Role Accent Colors */
-  --student-accent: #06b6d4;
-  --recruiter-accent: #f59e0b;
-  --officer-accent: #8b5cf6;
-  --admin-accent: #ec4899;
+  /* Accent */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
 
   /* Status Colors */
-  --success-color: #059669;
-  --warning-color: #f59e0b;
+  --success-color: #16a34a;
+  --warning-color: #d97706;
   --info-color: #2563eb;
-  --error: #ef4444;
+  --error: #dc2626;
   --error-bg: #fef2f2;
   --error-border: #fecaca;
 
-  --success: #10b981;
-  --success-bg: #ecfdf5;
-  --success-border: #a7f3d0;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
 
-  --warning: #f59e0b;
+  --warning: #d97706;
   --warning-bg: #fffbeb;
   --warning-border: #fde68a;
 
-  --info: #0284c7;
-  --info-bg: #f0f9ff;
-  --info-border: #bae6fd;
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
 
-  /* Light Canvas & Surfaces */
-  --bg: #f8fafc;
-  --bg-primary: #f8fafc;
-  --bg-dark: #f1f5f9;
+  /* Light Ink Surface Ramp */
+  --bg: #f7f8fa;
+  --bg-primary: #f7f8fa;
+  --bg-dark: #eceff4;
   --bg-darker: #ffffff;
-  --bg-main: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  --bg-main: #f7f8fa;
+  --bg-subtle: #eceff4;
   --surface: #ffffff;
   --surface-card: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.95);
+  --surface-glass: rgba(255, 255, 255, 0.98);
 
-  /* Borders */
-  --border: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --border-focus: #7c3aed;
+  /* Borders — quiet hairlines */
+  --border: rgba(17, 24, 39, 0.08);
+  --border-hover: rgba(17, 24, 39, 0.14);
+  --border-focus: #2563eb;
 
-  /* Text Hierarchy */
-  --text-white: #0f172a;
-  --text-primary: #0f172a;
-  --text-gray: #475569;
-  --text-muted: #64748b;
-  --text-main: #0f172a;
-  --text-body: #334155;
-  --text-light: #64748b;
+  /* Text — three roles */
+  --text-white: #111827;
+  --text-primary: #111827;
+  --text-gray: #4b5565;
+  --text-muted: #6b7487;
+  --text-main: #111827;
+  --text-body: #374151;
+  --text-light: #6b7487;
 
-  /* Glassmorphism Tokens */
-  --glass-bg: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(124, 58, 237, 0.2);
-  --glass-shadow: 0 8px 32px 0 rgba(124, 58, 237, 0.12);
+  /* Surface tokens */
+  --glass-bg: #ffffff;
+  --glass-border: rgba(17, 24, 39, 0.08);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   --card-bg: #ffffff;
-  --card-border: rgba(124, 58, 237, 0.2);
+  --card-border: rgba(17, 24, 39, 0.08);
   --input-bg: #ffffff;
-  --input-border: #cbd5e1;
+  --input-border: rgba(17, 24, 39, 0.12);
 
   /* Shadows */
-  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-  --shadow-xl: 0 20px 50px rgba(15, 23, 42, 0.16);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.09);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.10);
 
-  /* Glow Shadows */
-  --glow-indigo: 0 6px 20px rgba(124, 58, 237, 0.35);
-  --glow-emerald: 0 6px 20px rgba(16, 185, 129, 0.3);
-  --glow-purple: 0 6px 20px rgba(139, 92, 246, 0.35);
+  /* No glows */
+  --glow-indigo: var(--shadow-md);
+  --glow-emerald: var(--shadow-md);
+  --glow-purple: var(--shadow-md);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
 }
 
 /* =============================================
@@ -222,26 +200,17 @@ body {
 }
 
 [data-theme="dark"] body {
-  background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.25) 0%, transparent 50%),
-              radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.2) 0%, transparent 50%),
-              radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.15) 0%, transparent 70%),
-              linear-gradient(180deg, #0a0118 0%, #1a0b2e 100%);
-  color: #f0f9ff;
+  background-color: #0d0f14;
+  color: #eef0f5;
   min-height: 100vh;
 }
 
 [data-theme="light"] body {
-  background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.06) 0%, transparent 50%),
-              radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 70%),
-              linear-gradient(180deg, #f8fafc 0%, #fff7ed 100%);
-  color: #0f172a;
+  background-color: #f7f8fa;
+  color: #111827;
   min-height: 100vh;
 }
 
-/* =============================================
-   UNIVERSAL THEME OVERRIDES (LANDING, AUTH, WORKSPACES)
-   ============================================= */
 /* =============================================
    UNIVERSAL THEME OVERRIDES (LANDING, AUTH, WORKSPACES)
    ============================================= */
@@ -250,17 +219,14 @@ body {
    LIGHT THEME OVERRIDES
    --------------------------------------------- */
 [data-theme="light"] .nexstep-landing-wrapper {
-  background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.06) 0%, transparent 50%),
-              radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 70%),
-              linear-gradient(180deg, #f8fafc 0%, #fff7ed 100%) !important;
-  color: #0f172a !important;
+  background: #f7f8fa !important;
+  color: #111827 !important;
 }
 
 [data-theme="light"] .nexstep-navbar {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-bottom: 2px solid rgba(124, 58, 237, 0.15) !important;
-  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
 }
 
 [data-theme="light"] .nexstep-hero-title,

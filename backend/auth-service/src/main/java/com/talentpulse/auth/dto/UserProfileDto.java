@@ -1,6 +1,7 @@
 package com.talentpulse.auth.dto;
 
 import com.talentpulse.auth.entity.Role;
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserProfileDto {
@@ -12,13 +13,16 @@ public class UserProfileDto {
     private String phone;
     private String location;
     private String summary;
-    private List<String> skills;
+    private List<String> skills = new ArrayList<>();
+    private List<ExperienceDto> experiences = new ArrayList<>();
+    private List<EducationDto> educations = new ArrayList<>();
 
     public UserProfileDto() {
     }
 
     public UserProfileDto(Long id, String fullName, String email, Role role,
-                          String phone, String location, String summary, List<String> skills) {
+                          String phone, String location, String summary, List<String> skills,
+                          List<ExperienceDto> experiences, List<EducationDto> educations) {
         this.id = id;
         this.fullName = fullName;
         this.email = email;
@@ -26,7 +30,9 @@ public class UserProfileDto {
         this.phone = phone;
         this.location = location;
         this.summary = summary;
-        this.skills = skills;
+        this.skills = skills != null ? skills : new ArrayList<>();
+        this.experiences = experiences != null ? experiences : new ArrayList<>();
+        this.educations = educations != null ? educations : new ArrayList<>();
     }
 
     public Long getId() {
@@ -91,5 +97,21 @@ public class UserProfileDto {
 
     public void setSkills(List<String> skills) {
         this.skills = skills;
+    }
+
+    public List<ExperienceDto> getExperiences() {
+        return experiences;
+    }
+
+    public void setExperiences(List<ExperienceDto> experiences) {
+        this.experiences = experiences;
+    }
+
+    public List<EducationDto> getEducations() {
+        return educations;
+    }
+
+    public void setEducations(List<EducationDto> educations) {
+        this.educations = educations;
     }
 }

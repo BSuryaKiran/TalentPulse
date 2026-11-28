@@ -2,8 +2,13 @@ package com.talentpulse.application.repository;
 
 import com.talentpulse.application.entity.Application;
 import com.talentpulse.application.entity.ApplicationStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -35,4 +40,17 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     List<Application> findByJobId(Long jobId);
 
     List<Application> findByJobIdAndStatus(Long jobId, ApplicationStatus status);
+
+    @Query("SELECT a FROM Application a WHERE " +
+           "(:candidateId IS NULL OR a.candidateId = :candidateId) AND " +
+           "(:recruiterId IS NULL OR a.recruiterId = :recruiterId) AND " +
+           "(:jobId IS NULL OR a.jobId = :jobId) AND " +
+           "(:status IS NULL OR a.status = :status)")
+    Page<Application> searchApplications(
+            @Param("candidateId") Long candidateId,
+            @Param("recruiterId") Long recruiterId,
+            @Param("jobId") Long jobId,
+            @Param("status") ApplicationStatus status,
+            Pageable pageable
+    );
 }

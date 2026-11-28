@@ -1,7 +1,11 @@
 package com.talentpulse.auth.service;
 
+import com.talentpulse.auth.dto.EducationDto;
+import com.talentpulse.auth.dto.ExperienceDto;
 import com.talentpulse.auth.dto.UpdateProfileRequest;
 import com.talentpulse.auth.dto.UserProfileDto;
+import com.talentpulse.auth.entity.Education;
+import com.talentpulse.auth.entity.Experience;
 import com.talentpulse.auth.entity.Role;
 import com.talentpulse.auth.entity.User;
 import com.talentpulse.auth.repository.UserRepository;
@@ -74,6 +78,35 @@ public class ProfileService {
             targetUser.setSkills(skillsJoined);
         }
 
+        if (request.getExperiences() != null) {
+            targetUser.getExperiences().clear();
+            for (ExperienceDto expDto : request.getExperiences()) {
+                Experience exp = new Experience(
+                        targetUser,
+                        expDto.getCompany(),
+                        expDto.getRole(),
+                        expDto.getStartDate(),
+                        expDto.getEndDate(),
+                        expDto.getDescription()
+                );
+                targetUser.addExperience(exp);
+            }
+        }
+
+        if (request.getEducations() != null) {
+            targetUser.getEducations().clear();
+            for (EducationDto eduDto : request.getEducations()) {
+                Education edu = new Education(
+                        targetUser,
+                        eduDto.getInstitution(),
+                        eduDto.getDegree(),
+                        eduDto.getFieldOfStudy(),
+                        eduDto.getGradYear()
+                );
+                targetUser.addEducation(edu);
+            }
+        }
+
         User savedUser = userRepository.save(targetUser);
         return mapToDto(savedUser);
     }
@@ -94,15 +127,25 @@ public class ProfileService {
                     .collect(Collectors.toList());
         }
 
+        List<ExperienceDto> expDtos = user.getExperiences().stream()
+                .map(e -> new ExperienceDto(e.getId(), e.getCompany(), e.getRole(), e.getStartDate(), e.getEndDate(), e.getDescription()))
+                .collect(Collectors.toList());
+
+        List<EducationDto> eduDtos = user.getEducations().stream()
+                .map(e -> new EducationDto(e.getId(), e.getInstitution(), e.getDegree(), e.getFieldOfStudy(), e.getGradYear()))
+                .collect(Collectors.toList());
+
         return new UserProfileDto(
                 user.getId(),
                 user.getFullName(),
                 user.getEmail(),
                 user.getRole(),
-                user.getPhone() != null ? user.getPhone() : "",
-                user.getLocation() != null ? user.getLocation() : "",
-                user.getSummary() != null ? user.getSummary() : "",
-                skillsList
+                user.getPhone(),
+                user.getLocation(),
+                user.getSummary(),
+                skillsList,
+                expDtos,
+                eduDtos
         );
     }
 }

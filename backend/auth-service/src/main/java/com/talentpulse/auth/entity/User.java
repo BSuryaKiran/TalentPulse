@@ -1,7 +1,10 @@
 package com.talentpulse.auth.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users", uniqueConstraints = {
@@ -37,6 +40,14 @@ public class User {
 
     @Column(columnDefinition = "TEXT")
     private String skills;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonManagedReference
+    private List<Experience> experiences = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonManagedReference
+    private List<Education> educations = new ArrayList<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -126,6 +137,42 @@ public class User {
 
     public void setSkills(String skills) {
         this.skills = skills;
+    }
+
+    public List<Experience> getExperiences() {
+        return experiences;
+    }
+
+    public void setExperiences(List<Experience> experiences) {
+        this.experiences = experiences;
+    }
+
+    public void addExperience(Experience experience) {
+        experiences.add(experience);
+        experience.setUser(this);
+    }
+
+    public void removeExperience(Experience experience) {
+        experiences.remove(experience);
+        experience.setUser(null);
+    }
+
+    public List<Education> getEducations() {
+        return educations;
+    }
+
+    public void setEducations(List<Education> educations) {
+        this.educations = educations;
+    }
+
+    public void addEducation(Education education) {
+        educations.add(education);
+        education.setUser(this);
+    }
+
+    public void removeEducation(Education education) {
+        educations.remove(education);
+        education.setUser(null);
     }
 
     public LocalDateTime getCreatedAt() {
