@@ -19,14 +19,7 @@ export const authService = {
         !err.response || err.code === 'ERR_NETWORK' || err.message === 'Network Error';
 
       if (isNetworkError) {
-        console.warn('Backend Auth Service offline. Using demo registration fallback session.');
-        return {
-          token: 'demo-jwt-token-registered-' + Date.now(),
-          userId: Date.now(),
-          email: credentials.email,
-          fullName: credentials.fullName,
-          role: credentials.role || 'JOB_SEEKER',
-        };
+        throw new Error('Unable to connect to the backend database server. Please ensure the API Gateway and microservices are running.');
       }
       throw err;
     }

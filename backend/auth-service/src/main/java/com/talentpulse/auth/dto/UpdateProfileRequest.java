@@ -15,6 +15,14 @@ public class UpdateProfileRequest {
     public UpdateProfileRequest() {
     }
 
+    public UpdateProfileRequest(String fullName, String phone, String location, String summary, List<String> skills) {
+        this.fullName = fullName;
+        this.phone = phone;
+        this.location = location;
+        this.summary = summary;
+        this.skills = skills;
+    }
+
     public UpdateProfileRequest(String fullName, String phone, String location, String summary,
                                 List<String> skills, List<ExperienceDto> experiences, List<EducationDto> educations) {
         this.fullName = fullName;

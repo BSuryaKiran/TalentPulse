@@ -202,6 +202,9 @@ export const jobService = {
       });
       return response.data.map(mapJobFromBackend);
     } catch (error) {
+      if (error.response) {
+        throw new Error(formatApiError(error, 'Failed to fetch jobs from database.'));
+      }
       console.warn('Job Service API call failed, using local mock data:', error.message);
       const mockJobs = getMockRecruiterJobs(userOrEmail);
       return mockJobs;
@@ -223,13 +226,7 @@ export const jobService = {
       dispatchJobDomainAlert(created);
       return created;
     } catch (error) {
-      if (error.response) {
-        throw new Error(formatApiError(error, 'Failed to create job requisition.'));
-      }
-      const savedMock = saveMockRecruiterJob(jobData, userOrEmail);
-      // Trigger domain match notification for job seekers in fallback mode
-      dispatchJobDomainAlert(savedMock);
-      return savedMock;
+      throw new Error(formatApiError(error, 'Failed to create job requisition in database.'));
     }
   },
 
@@ -245,11 +242,7 @@ export const jobService = {
       saveMockRecruiterJob(mapJobFromBackend(response.data), userOrEmail);
       return mapJobFromBackend(response.data);
     } catch (error) {
-      if (error.response) {
-        throw new Error(formatApiError(error, 'Failed to update job requisition.'));
-      }
-      const savedMock = saveMockRecruiterJob({ ...jobData, id }, userOrEmail);
-      return savedMock;
+      throw new Error(formatApiError(error, 'Failed to update job requisition in database.'));
     }
   },
 
@@ -264,11 +257,7 @@ export const jobService = {
       updateMockJobStatus(id, 'ACTIVE', userOrEmail);
       return mapJobFromBackend(response.data);
     } catch (error) {
-      if (error.response) {
-        throw new Error(formatApiError(error, 'Failed to publish job requisition.'));
-      }
-      updateMockJobStatus(id, 'ACTIVE', userOrEmail);
-      return { id, status: 'ACTIVE' };
+      throw new Error(formatApiError(error, 'Failed to publish job requisition in database.'));
     }
   },
 
@@ -283,11 +272,7 @@ export const jobService = {
       updateMockJobStatus(id, 'CLOSED', userOrEmail);
       return mapJobFromBackend(response.data);
     } catch (error) {
-      if (error.response) {
-        throw new Error(formatApiError(error, 'Failed to close job requisition.'));
-      }
-      updateMockJobStatus(id, 'CLOSED', userOrEmail);
-      return { id, status: 'CLOSED' };
+      throw new Error(formatApiError(error, 'Failed to close job requisition in database.'));
     }
   },
 
@@ -302,11 +287,7 @@ export const jobService = {
       deleteMockRecruiterJob(id, userOrEmail);
       return true;
     } catch (error) {
-      if (error.response) {
-        throw new Error(formatApiError(error, 'Failed to delete job requisition.'));
-      }
-      deleteMockRecruiterJob(id, userOrEmail);
-      return true;
+      throw new Error(formatApiError(error, 'Failed to delete job requisition from database.'));
     }
   },
 };

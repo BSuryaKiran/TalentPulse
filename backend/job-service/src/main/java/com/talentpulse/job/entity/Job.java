@@ -8,8 +8,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "jobs", indexes = {
-    @Index(name = "idx_recruiter_email", columnList = "recruiterEmail"),
-    @Index(name = "idx_recruiter_id", columnList = "recruiterId"),
+    @Index(name = "idx_recruiter_email", columnList = "recruiter_email"),
+    @Index(name = "idx_recruiter_id", columnList = "recruiter_id"),
     @Index(name = "idx_job_status", columnList = "status")
 })
 public class Job {

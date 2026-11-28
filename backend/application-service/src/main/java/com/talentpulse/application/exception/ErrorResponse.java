@@ -7,7 +7,7 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ErrorResponse {
 
-    private LocalDateTime timestamp;
+    private String timestamp = LocalDateTime.now().toString();
     private int status;
     private String error;
     private String message;
@@ -15,11 +15,11 @@ public class ErrorResponse {
     private Map<String, String> fieldErrors;
 
     public ErrorResponse() {
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = LocalDateTime.now().toString();
     }
 
     public ErrorResponse(int status, String error, String message, String path) {
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = LocalDateTime.now().toString();
         this.status = status;
         this.error = error;
         this.message = message;
@@ -27,7 +27,7 @@ public class ErrorResponse {
     }
 
     public ErrorResponse(int status, String error, String message, String path, Map<String, String> fieldErrors) {
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = LocalDateTime.now().toString();
         this.status = status;
         this.error = error;
         this.message = message;
@@ -35,11 +35,11 @@ public class ErrorResponse {
         this.fieldErrors = fieldErrors;
     }
 
-    public LocalDateTime getTimestamp() {
+    public String getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(LocalDateTime timestamp) {
+    public void setTimestamp(String timestamp) {
         this.timestamp = timestamp;
     }
 

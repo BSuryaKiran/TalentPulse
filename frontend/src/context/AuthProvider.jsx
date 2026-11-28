@@ -3,17 +3,9 @@ import { AuthContext } from './AuthContext';
 import authService from '../services/authService';
 
 export const AuthProvider = ({ children }) => {
-  // Lazy state initialization from localStorage
-  // BUT: demo tokens (prefixed 'demo-') are session-only — don't restore on reload
+  // Restore user state directly from localStorage so refresh never redirects to login
   const [user, setUser] = useState(() => {
     try {
-      const token = localStorage.getItem('tp_auth_token');
-      // If the stored token is a demo token, clear it — don't restore across page reloads
-      if (token && token.startsWith('demo-')) {
-        localStorage.removeItem('tp_auth_token');
-        localStorage.removeItem('tp_user');
-        return null;
-      }
       const storedUser = localStorage.getItem('tp_user');
       return storedUser ? JSON.parse(storedUser) : null;
     } catch (e) {
@@ -22,35 +14,31 @@ export const AuthProvider = ({ children }) => {
     }
   });
 
-  const [loading, setLoading] = useState(() => {
-    const token = localStorage.getItem('tp_auth_token');
-    // Only show loading spinner if a real (non-demo) token exists
-    return Boolean(token && !token.startsWith('demo-'));
-  });
+  const [loading, setLoading] = useState(false);
 
-  // Validate stored real token on app startup
+  // Synchronize and validate stored token on app startup without kicking the user out
   useEffect(() => {
     const token = localStorage.getItem('tp_auth_token');
-    if (token && !token.startsWith('demo-')) {
+    const storedUser = localStorage.getItem('tp_user');
+
+    if (token && storedUser) {
       authService
         .getCurrentUser()
         .then((userData) => {
-          const formattedUser = {
-            id: userData.userId,
-            name: userData.fullName,
-            email: userData.email,
-            role: userData.role,
-          };
-          setUser(formattedUser);
-          localStorage.setItem('tp_user', JSON.stringify(formattedUser));
+          if (userData && userData.email) {
+            const formattedUser = {
+              id: userData.userId || userData.id,
+              name: userData.fullName || userData.name,
+              email: userData.email,
+              role: userData.role,
+            };
+            setUser(formattedUser);
+            localStorage.setItem('tp_user', JSON.stringify(formattedUser));
+          }
         })
         .catch((err) => {
-          console.warn('Failed to restore authentication session:', err);
-          authService.logout();
-          setUser(null);
-        })
-        .finally(() => {
-          setLoading(false);
+          // Gracefully keep stored session active on network delay/refresh
+          console.warn('Session verification fallback to stored session:', err?.message || err);
         });
     }
   }, []);

@@ -17,23 +17,26 @@ public class JobDataInitializer {
     @Bean
     public CommandLineRunner initDemoJobs(JobRepository jobRepository) {
         return args -> {
-            if (jobRepository.count() > 0) {
-                // Ensure existing demo jobs have domainRole populated if missing
-                List<Job> existing = jobRepository.findAll();
-                boolean updated = false;
-                for (Job j : existing) {
-                    if (j.getDomainRole() == null || j.getDomainRole().trim().isEmpty()) {
-                        j.setDomainRole(mapTitleToDomain(j.getTitle()));
-                        updated = true;
-                    }
+            List<Job> existing = jobRepository.findAll();
+            boolean updated = false;
+            for (Job j : existing) {
+                if (j.getDomainRole() == null || j.getDomainRole().trim().isEmpty()) {
+                    j.setDomainRole(mapTitleToDomain(j.getTitle()));
+                    updated = true;
                 }
-                if (updated) {
-                    jobRepository.saveAll(existing);
-                }
+            }
+            if (updated) {
+                jobRepository.saveAll(existing);
+            }
+
+            boolean hasDemoRecruiterJobs = existing.stream()
+                .anyMatch(j -> "recruiter@talentpulse.com".equalsIgnoreCase(j.getRecruiterEmail()));
+
+            if (hasDemoRecruiterJobs) {
                 return;
             }
 
-            // Seed initial jobs across 10 domains for demo credentials
+            // Seed initial jobs across 10 domains for demo credentials into MySQL
             List<Job> demoJobs = Arrays.asList(
                 createDemoJob(
                     "Senior React Developer",

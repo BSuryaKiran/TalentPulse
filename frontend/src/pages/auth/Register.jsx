@@ -99,13 +99,22 @@ const Register = () => {
       }, 1200);
     } catch (err) {
       console.error('Registration error:', err);
-      const backendMsg = err.response?.data?.message || err.response?.data?.error || 'Registration failed. Please try again.';
-      const fieldErrors = err.response?.data?.errors;
+      const backendMsg = err.response?.data?.message || err.response?.data?.error || err.message || 'Registration failed. Please try again.';
+      const fieldErrors = err.response?.data?.fieldErrors || err.response?.data?.errors;
+      const newErrors = {};
+
       if (fieldErrors && typeof fieldErrors === 'object') {
-        setErrors(fieldErrors);
-      } else {
-        setErrors({ general: backendMsg });
+        Object.assign(newErrors, fieldErrors);
       }
+
+      if (backendMsg.toLowerCase().includes('already exists') || backendMsg.toLowerCase().includes('email')) {
+        newErrors.email = newErrors.email || backendMsg;
+        newErrors.general = backendMsg;
+      } else {
+        newErrors.general = backendMsg;
+      }
+
+      setErrors(newErrors);
     } finally {
       setSubmitting(false);
     }

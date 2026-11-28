@@ -23,14 +23,20 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor for unauthorized handling and token cleanup
+// Response interceptor for unauthorized handling without aggressive session wipes
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // Clear stored authentication info on token expiration / unauthorized status
-      localStorage.removeItem('tp_auth_token');
-      localStorage.removeItem('tp_user');
+      const url = error.config?.url || '';
+      // Only clear credentials if the auth verification endpoint explicitly rejects the token
+      if (url.includes('/auth/me')) {
+        const token = localStorage.getItem('tp_auth_token');
+        if (token && !token.startsWith('demo-')) {
+          localStorage.removeItem('tp_auth_token');
+          localStorage.removeItem('tp_user');
+        }
+      }
     }
     return Promise.reject(error);
   }
