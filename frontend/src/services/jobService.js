@@ -1,4 +1,5 @@
 import api, { formatApiError } from './api';
+import { dispatchJobDomainAlert } from './notificationService';
 import {
   getRecruiterJobs as getMockRecruiterJobs,
   getRecruiterJobById as getMockRecruiterJobById,
@@ -216,13 +217,18 @@ export const jobService = {
       const response = await api.post('/jobs', payload, {
         headers: getAuthHeaders(userOrEmail),
       });
-      saveMockRecruiterJob(mapJobFromBackend(response.data), userOrEmail);
-      return mapJobFromBackend(response.data);
+      const created = mapJobFromBackend(response.data);
+      saveMockRecruiterJob(created, userOrEmail);
+      // Trigger domain match notification for job seekers
+      dispatchJobDomainAlert(created);
+      return created;
     } catch (error) {
       if (error.response) {
         throw new Error(formatApiError(error, 'Failed to create job requisition.'));
       }
       const savedMock = saveMockRecruiterJob(jobData, userOrEmail);
+      // Trigger domain match notification for job seekers in fallback mode
+      dispatchJobDomainAlert(savedMock);
       return savedMock;
     }
   },
