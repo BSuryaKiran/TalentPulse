@@ -11,6 +11,7 @@ public class JobResponse {
     private Long id;
     private String title;
     private String companyName;
+    private String domainRole;
     private String description;
     private String employmentType;
     private String workMode;
@@ -38,6 +39,7 @@ public class JobResponse {
         response.setId(job.getId());
         response.setTitle(job.getTitle());
         response.setCompanyName(job.getCompanyName());
+        response.setDomainRole(job.getDomainRole());
         response.setDescription(job.getDescription());
         response.setEmploymentType(job.getEmploymentType() != null ? job.getEmploymentType().name() : null);
         response.setWorkMode(job.getWorkMode() != null ? job.getWorkMode().name() : null);
@@ -81,6 +83,14 @@ public class JobResponse {
 
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
+    }
+
+    public String getDomainRole() {
+        return domainRole;
+    }
+
+    public void setDomainRole(String domainRole) {
+        this.domainRole = domainRole;
     }
 
     public String getDescription() {

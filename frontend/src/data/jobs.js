@@ -1,11 +1,24 @@
-// Mock Jobs Data for Job Seeker Frontend (Phase 2)
-// Structured for future microservices integration (Job Service)
+// 10 Predefined Industry Domains / Roles for Job Requisitions
+export const JOB_DOMAINS = [
+  'Software Engineering',
+  'Data Science & AI',
+  'Cloud & DevOps',
+  'Cybersecurity',
+  'Product Management',
+  'UI/UX Design',
+  'Quality Assurance & Testing',
+  'Full Stack Development',
+  'Mobile App Development',
+  'IT Infrastructure & Systems',
+];
 
 export const INITIAL_JOBS = [
   {
     id: 'job-101',
     title: 'Senior React Developer',
     company: 'CloudPulse Technologies',
+    companyName: 'CloudPulse Technologies',
+    domainRole: 'UI/UX Design',
     location: 'San Francisco, CA',
     isRemote: true,
     employmentType: 'Full Time',
@@ -21,19 +34,19 @@ export const INITIAL_JOBS = [
       'Architect and build modern, responsive web interfaces using React and JavaScript.',
       'Collaborate with backend engineers to define API endpoints and data models.',
       'Optimize web application performance, accessibility, and cross-browser compatibility.',
-      'Participate in code reviews and mentor junior frontend developers.',
     ],
     qualifications: [
       '3+ years of professional web application development experience with React.',
       'Strong proficiency in JavaScript (ES6+), HTML5, CSS3, and DOM manipulation.',
       'Experience with REST APIs, state management libraries, and Vite/Webpack.',
-      'Bachelor’s degree in Computer Science or equivalent practical experience.',
     ],
   },
   {
     id: 'job-102',
     title: 'Java Backend Developer',
     company: 'Apex Systems Enterprise',
+    companyName: 'Apex Systems Enterprise',
+    domainRole: 'Software Engineering',
     location: 'New York, NY',
     isRemote: false,
     employmentType: 'Full Time',
@@ -44,24 +57,22 @@ export const INITIAL_JOBS = [
     deadline: '2026-04-20',
     skills: ['Java', 'Spring Boot', 'Microservices', 'PostgreSQL', 'Docker', 'REST API'],
     description:
-      'Apex Systems is seeking a Java Backend Developer to build scalable microservices power our core workforce management portal. You will design, implement, and maintain high-throughput backend APIs.',
+      'Apex Systems is seeking a Java Backend Developer to build scalable microservices powering our core workforce management portal.',
     responsibilities: [
       'Develop robust Spring Boot microservices and RESTful API endpoints.',
-      'Design clean database schemas and write efficient SQL queries in PostgreSQL.',
-      'Implement authentication, authorization, and secure microservice communications.',
-      'Monitor and tune application performance under high user loads.',
+      'Design clean database schemas and write efficient SQL queries.',
     ],
     qualifications: [
       '3+ years of experience developing backend applications in Java and Spring Boot.',
-      'Solid knowledge of microservice architecture, JPA/Hibernate, and relational databases.',
-      'Familiarity with CI/CD pipelines, Docker containerization, and unit testing frameworks.',
-      'Strong problem-solving skills and understanding of object-oriented design patterns.',
+      'Solid knowledge of microservice architecture and relational databases.',
     ],
   },
   {
     id: 'job-103',
     title: 'Software Engineer - Full Stack',
     company: 'NexGen Software Solutions',
+    companyName: 'NexGen Software Solutions',
+    domainRole: 'Full Stack Development',
     location: 'Austin, TX',
     isRemote: true,
     employmentType: 'Full Time',
@@ -72,165 +83,219 @@ export const INITIAL_JOBS = [
     deadline: '2026-04-10',
     skills: ['React', 'Node.js', 'Java', 'JavaScript', 'MySQL', 'Git'],
     description:
-      'NexGen Software is hiring an enthusiastic Full Stack Software Engineer to build features across our web portal and cloud backend. Great opportunity for early-career developers to make an impact.',
+      'NexGen Software is hiring an enthusiastic Full Stack Software Engineer to build features across our web portal and cloud backend.',
     responsibilities: [
       'Develop end-to-end features from front-end React components to backend APIs.',
       'Write clean, modular code with comprehensive unit and integration tests.',
-      'Troubleshoot and fix production defects across web applications.',
-      'Work closely with Product Managers and UI/UX designers.',
     ],
     qualifications: [
-      '1+ year of experience or strong academic projects with React and Java/Node.js.',
-      'Good understanding of web fundamentals, HTTP protocols, and RESTful architectures.',
-      'Degree in Computer Science, Software Engineering, or related technical discipline.',
+      'Proficiency with React and modern server languages (Node.js or Java).',
+      'Solid grasp of relational databases and REST API principles.',
     ],
   },
   {
     id: 'job-104',
-    title: 'Data Analyst & Insights Specialist',
-    company: 'DataFlex Analytics',
-    location: 'Chicago, IL',
+    title: 'Cloud & DevOps Engineer',
+    company: 'Stratum Cloud Systems',
+    companyName: 'Stratum Cloud Systems',
+    domainRole: 'Cloud & DevOps',
+    location: 'Seattle, WA',
     isRemote: true,
     employmentType: 'Full Time',
-    experienceLevel: '0–2 Years',
-    salaryRange: '$75,000 - $95,000',
-    department: 'Data & Analytics',
-    postedDate: '2026-03-06',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$125,000 - $155,000',
+    department: 'Infrastructure',
+    postedDate: '2026-03-07',
     deadline: '2026-04-25',
-    skills: ['SQL', 'Python', 'PowerBI', 'Tableau', 'Data Modeling', 'Excel'],
+    skills: ['AWS', 'Kubernetes', 'Docker', 'Terraform', 'CI/CD', 'Linux'],
     description:
-      'DataFlex Analytics helps enterprises translate complex talent datasets into actionable intelligence. We are hiring a Data Analyst to create interactive dashboards and pipeline reports.',
+      'Build and maintain highly available cloud infrastructure, Kubernetes clusters, and automated deployment pipelines.',
     responsibilities: [
-      'Extract, transform, and load data from multiple enterprise databases using SQL.',
-      'Build interactive dashboards and visualizations in PowerBI / Tableau.',
-      'Analyze talent acquisition metrics and present findings to key stakeholders.',
-      'Collaborate with data engineers to automate recurring report pipelines.',
+      'Manage multi-region AWS cloud infrastructure and Kubernetes workloads.',
+      'Build and maintain CI/CD pipelines for microservice container deployments.',
     ],
     qualifications: [
-      'Proficiency in SQL querying, data cleaning, and reporting techniques.',
-      'Hands-on experience with Python data analysis packages (Pandas, NumPy).',
-      'Strong analytical mindset and ability to communicate technical insights clearly.',
+      '3+ years of experience with AWS, Docker, Kubernetes, and Infrastructure as Code.',
     ],
   },
   {
     id: 'job-105',
-    title: 'Cloud Infrastructure Associate',
-    company: 'FinTech Horizons',
-    location: 'Seattle, WA',
-    isRemote: false,
-    employmentType: 'Internship',
-    experienceLevel: 'Fresher',
-    salaryRange: '$35 - $45 / hour',
-    department: 'DevOps & Infrastructure',
+    title: 'Machine Learning / AI Engineer',
+    company: 'NeuralSphere AI Labs',
+    companyName: 'NeuralSphere AI Labs',
+    domainRole: 'Data Science & AI',
+    location: 'Boston, MA',
+    isRemote: true,
+    employmentType: 'Full Time',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$135,000 - $170,000',
+    department: 'AI Research',
     postedDate: '2026-03-08',
     deadline: '2026-04-30',
-    skills: ['AWS', 'Linux', 'Docker', 'Python', 'Shell Scripting', 'Git'],
+    skills: ['Python', 'PyTorch', 'HuggingFace', 'FastAPI', 'NLP', 'LangChain'],
     description:
-      'FinTech Horizons offers an exciting summer internship program for aspiring cloud and infrastructure engineers. Work alongside senior cloud architects building AWS infrastructure.',
+      'Design, train, and deploy advanced machine learning models and large language model workflows for intelligent search and recommendation.',
     responsibilities: [
-      'Assist in provisioning and managing AWS cloud infrastructure.',
-      'Automate deployment scripts using Shell scripting and Python.',
-      'Participate in setup of CI/CD build pipelines for microservices.',
+      'Develop neural network architectures and productionize LLM agents.',
+      'Optimize latency and throughput of inference pipelines.',
     ],
     qualifications: [
-      'Currently pursuing or recent graduate in Computer Science or IT.',
-      'Basic knowledge of Linux administration, networking fundamentals, and Git.',
-      'Eagerness to learn AWS services, Docker, and infrastructure automation.',
+      'Strong mathematics, statistics, and deep learning foundation with PyTorch.',
     ],
   },
   {
     id: 'job-106',
     title: 'Cybersecurity Analyst',
-    company: 'CyberShield Security',
+    company: 'CyberGuard Defense',
+    companyName: 'CyberGuard Defense',
+    domainRole: 'Cybersecurity',
     location: 'Washington, DC',
     isRemote: false,
     employmentType: 'Full Time',
-    experienceLevel: '5+ Years',
-    salaryRange: '$135,000 - $165,000',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$115,000 - $145,000',
     department: 'Security Operations',
-    postedDate: '2026-03-02',
-    deadline: '2026-04-18',
-    skills: ['Cybersecurity', 'SIEM', 'Network Security', 'Python', 'Threat Analysis'],
+    postedDate: '2026-03-10',
+    deadline: '2026-04-28',
+    skills: ['SIEM', 'Network Security', 'Penetration Testing', 'OAuth2', 'SOC'],
     description:
-      'CyberShield Security is seeking a Senior Cybersecurity Analyst to safeguard enterprise recruitment applications and candidate identity data against evolving security threats.',
+      'Protect critical enterprise systems through real-time threat monitoring, vulnerability analysis, and incident response.',
     responsibilities: [
-      'Monitor security incidents, analyze SIEM logs, and respond to security threats.',
-      'Perform vulnerability assessments and penetration testing on microservices.',
-      'Enforce security compliance standards across identity management services.',
+      'Conduct vulnerability scans, threat modeling, and security audits.',
+      'Maintain perimeter defenses, firewalls, and authentication policies.',
     ],
     qualifications: [
-      '5+ years of experience in Information Security or SOC environments.',
-      'Relevant security certifications (CISSP, CEH, or Security+) preferred.',
-      'Deep understanding of web application vulnerabilities (OWASP Top 10) and cryptography.',
+      'Experience in security operations, ethical hacking, or network administration.',
     ],
   },
   {
     id: 'job-107',
-    title: 'UI/UX Frontend Developer',
-    company: 'Aura AI Labs',
-    location: 'Boston, MA',
+    title: 'Technical Product Manager',
+    company: 'Vanguard Digital',
+    companyName: 'Vanguard Digital',
+    domainRole: 'Product Management',
+    location: 'Austin, TX',
     isRemote: true,
-    employmentType: 'Contract',
-    experienceLevel: '2–5 Years',
-    salaryRange: '$60 - $80 / hour',
-    department: 'Design & Frontend',
-    postedDate: '2026-03-09',
-    deadline: '2026-04-12',
-    skills: ['React', 'Figma', 'CSS3', 'Accessibility', 'JavaScript', 'HTML5'],
+    employmentType: 'Full Time',
+    experienceLevel: '5+ Years',
+    salaryRange: '$130,000 - $165,000',
+    department: 'Product',
+    postedDate: '2026-03-11',
+    deadline: '2026-05-01',
+    skills: ['Agile', 'Scrum', 'Product Roadmap', 'Jira', 'User Research', 'Data Analytics'],
     description:
-      'Aura AI Labs is contracting an expert UI/UX Frontend Developer to refine component design systems, micro-interactions, and accessibility standards for our recruitment portal.',
+      'Lead cross-functional engineering and design squads to deliver high-impact cloud recruiting tools.',
     responsibilities: [
-      'Convert Figma prototypes into high-fidelity, accessible React UI components.',
-      'Build responsive layouts with micro-animations and intuitive navigation.',
-      'Ensure WCAG 2.1 AA accessibility compliance across all user interfaces.',
+      'Define product strategy, backlog priorities, and feature specifications.',
+      'Work alongside recruiters and candidates to map user journey improvements.',
     ],
     qualifications: [
-      '3+ years of experience in front-end development with a strong eye for UI/UX design.',
-      'Expertise in CSS, Flexbox, Grid, CSS custom variables, and responsive design.',
-      'Strong portfolio demonstrating sleek web application designs.',
+      'Proven experience driving SaaS or enterprise software products to market.',
     ],
   },
   {
     id: 'job-108',
-    title: 'DevOps & Microservice Specialist',
-    company: 'Quantum Networks',
-    location: 'Denver, CO',
+    title: 'QA Automation Engineer',
+    company: 'QualityFirst Technologies',
+    companyName: 'QualityFirst Technologies',
+    domainRole: 'Quality Assurance & Testing',
+    location: 'Chicago, IL',
     isRemote: true,
     employmentType: 'Full Time',
-    experienceLevel: '5+ Years',
-    salaryRange: '$140,000 - $175,000',
-    department: 'Cloud Operations',
-    postedDate: '2026-03-04',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$95,000 - $125,000',
+    department: 'Engineering Quality',
+    postedDate: '2026-03-12',
     deadline: '2026-04-22',
-    skills: ['Kubernetes', 'Docker', 'Spring Cloud', 'Jenkins', 'Terraform', 'AWS'],
+    skills: ['Selenium', 'Cypress', 'Java', 'TestNG', 'Postman', 'CI/CD'],
     description:
-      'Quantum Networks is hiring a DevOps Specialist to maintain container orchestration, API gateways, service discovery, and zero-downtime deployments for distributed applications.',
+      'Ensure impeccable software quality by architecting automated test frameworks for web and microservice platforms.',
     responsibilities: [
-      'Manage Kubernetes clusters and service mesh topologies.',
-      'Build automated CI/CD pipelines using Jenkins, GitHub Actions, and Docker.',
-      'Configure Spring Cloud API Gateway, Eureka discovery server, and config servers.',
+      'Write end-to-end regression tests and automated smoke test suites.',
+      'Partner with developers to identify edge cases and performance bottlenecks.',
     ],
     qualifications: [
-      '5+ years of hands-on experience in DevOps, Cloud Engineering, or Systems Architecture.',
-      'Strong experience with AWS, Kubernetes, Terraform, and Docker container orchestration.',
+      'Experience with Cypress, Selenium WebDriver, and automated API testing.',
+    ],
+  },
+  {
+    id: 'job-109',
+    title: 'Mobile Engineer (React Native & Flutter)',
+    company: 'AppVibe Studio',
+    companyName: 'AppVibe Studio',
+    domainRole: 'Mobile App Development',
+    location: 'San Jose, CA',
+    isRemote: true,
+    employmentType: 'Full Time',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$115,000 - $145,000',
+    department: 'Mobile Engineering',
+    postedDate: '2026-03-13',
+    deadline: '2026-04-29',
+    skills: ['React Native', 'Flutter', 'iOS', 'Android', 'TypeScript', 'REST APIs'],
+    description:
+      'Deliver world-class mobile experiences for hundreds of thousands of active job seekers across iOS and Android.',
+    responsibilities: [
+      'Build responsive mobile applications with smooth native animations.',
+      'Integrate push notifications, background sync, and offline storage.',
+    ],
+    qualifications: [
+      '2+ years developing mobile apps with React Native or Flutter.',
+    ],
+  },
+  {
+    id: 'job-110',
+    title: 'Systems & Infrastructure Administrator',
+    company: 'CoreTech Global',
+    companyName: 'CoreTech Global',
+    domainRole: 'IT Infrastructure & Systems',
+    location: 'Dallas, TX',
+    isRemote: false,
+    employmentType: 'Full Time',
+    experienceLevel: '2–5 Years',
+    salaryRange: '$85,000 - $110,000',
+    department: 'IT Operations',
+    postedDate: '2026-03-14',
+    deadline: '2026-04-27',
+    skills: ['Linux', 'Bash', 'System Administration', 'Networking', 'Storage'],
+    description:
+      'Maintain on-premise and hybrid cloud server infrastructure, DNS routing, and enterprise workstation security.',
+    responsibilities: [
+      'Configure Linux server instances, monitor system health, and manage backups.',
+      'Troubleshoot hardware, hypervisors, and enterprise networks.',
+    ],
+    qualifications: [
+      'Strong command line proficiency in Linux (RHEL, Ubuntu) and networking fundamentals.',
     ],
   },
 ];
 
+// Helper to get local jobs from localStorage or fallback to initial jobs
 export const getJobs = () => {
-  const stored = localStorage.getItem('tp_mock_jobs');
-  if (stored) {
-    try {
-      return JSON.parse(stored);
-    } catch {
-      return INITIAL_JOBS;
+  try {
+    const stored = localStorage.getItem('tp_jobs');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     }
+  } catch {
+    // Ignore and fallback
   }
-  localStorage.setItem('tp_mock_jobs', JSON.stringify(INITIAL_JOBS));
   return INITIAL_JOBS;
+};
+
+export const saveJobs = (jobs) => {
+  try {
+    localStorage.setItem('tp_jobs', JSON.stringify(jobs));
+  } catch {
+    // Ignore
+  }
 };
 
 export const getJobById = (id) => {
   const jobs = getJobs();
-  return jobs.find((j) => j.id === id) || null;
+  return jobs.find((job) => String(job.id) === String(id)) || null;
 };
+

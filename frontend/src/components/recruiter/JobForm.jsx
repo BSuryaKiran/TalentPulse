@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { JOB_DOMAINS } from '../../data/jobs';
 import {
   Save,
   Send,
@@ -16,6 +17,7 @@ const JobForm = ({ initialValues = {}, onSubmit, isEditing = false }) => {
   const [formData, setFormData] = useState({
     title: initialValues.title || '',
     company: initialValues.company || 'TechPulse Global Solutions',
+    domainRole: initialValues.domainRole || JOB_DOMAINS[0],
     employmentType: initialValues.employmentType || 'Full Time',
     workMode: initialValues.workMode || 'Hybrid',
     location: initialValues.location || 'San Francisco, CA',
@@ -90,6 +92,7 @@ const JobForm = ({ initialValues = {}, onSubmit, isEditing = false }) => {
       ...initialValues,
       title: formData.title.trim(),
       company: formData.company.trim(),
+      domainRole: formData.domainRole,
       employmentType: formData.employmentType,
       workMode: formData.workMode,
       location: formData.location.trim(),
@@ -162,6 +165,25 @@ const JobForm = ({ initialValues = {}, onSubmit, isEditing = false }) => {
                 placeholder="e.g. TechPulse Global Solutions"
               />
               {errors.company && <span className="error-text">{errors.company}</span>}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="domainRole" className="form-label">
+                Domain / Role Category <span className="required-star">*</span>
+              </label>
+              <select
+                id="domainRole"
+                name="domainRole"
+                className="form-select"
+                value={formData.domainRole}
+                onChange={handleChange}
+              >
+                {JOB_DOMAINS.map((domain) => (
+                  <option key={domain} value={domain}>
+                    {domain}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="form-group">

@@ -1,13 +1,21 @@
-import { Filter, RotateCcw, MapPin, Briefcase, Award } from 'lucide-react';
+import { Filter, RotateCcw, MapPin, Briefcase, Award, Layers } from 'lucide-react';
 
 const JobFilter = ({
   filters,
   setFilters,
   resetFilters,
+  domains = [],
   locations = [],
   employmentTypes = [],
   experienceLevels = [],
 }) => {
+  const handleDomainChange = (domain) => {
+    setFilters((prev) => ({
+      ...prev,
+      domain: prev.domain === domain ? '' : domain,
+    }));
+  };
+
   const handleLocationChange = (e) => {
     setFilters((prev) => ({ ...prev, location: e.target.value }));
   };
@@ -33,6 +41,7 @@ const JobFilter = ({
   };
 
   const hasActiveFilters =
+    (filters.domain && filters.domain !== '') ||
     filters.location !== '' ||
     filters.employmentTypes.length > 0 ||
     filters.experienceLevels.length > 0;
@@ -51,6 +60,35 @@ const JobFilter = ({
           </button>
         )}
       </div>
+
+      {/* Domain / Role Category Filter */}
+      {domains.length > 0 && (
+        <div className="filter-group">
+          <label className="filter-group-title">
+            <Layers size={15} />
+            <span>Domain / Role Category</span>
+          </label>
+          <div className="filter-checkbox-group">
+            {domains.map((dom) => {
+              const isSelected = filters.domain === dom;
+              return (
+                <label
+                  key={dom}
+                  className={`filter-checkbox-label ${isSelected ? 'active' : ''}`}
+                  style={{ fontSize: '0.8125rem' }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => handleDomainChange(dom)}
+                  />
+                  <span>{dom}</span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Location Filter */}
       <div className="filter-group">

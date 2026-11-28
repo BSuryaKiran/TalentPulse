@@ -66,6 +66,7 @@ export const mapJobFromBackend = (data) => {
     title: data.title || '',
     company: data.companyName || data.company || 'TalentPulse Enterprise',
     companyName: data.companyName || data.company || 'TalentPulse Enterprise',
+    domainRole: data.domainRole || '',
     description: data.description || '',
     employmentType: formatEnum(data.employmentType),
     workMode: formatEnum(data.workMode),
@@ -104,6 +105,7 @@ export const mapJobToBackend = (jobData, userOrEmail) => {
   return {
     title: jobData.title || '',
     companyName: jobData.company || jobData.companyName || 'TechPulse Global Solutions',
+    domainRole: jobData.domainRole || jobData.domain || '',
     description: jobData.description || '',
     employmentType: jobData.employmentType || 'FULL_TIME',
     workMode: jobData.workMode || 'HYBRID',

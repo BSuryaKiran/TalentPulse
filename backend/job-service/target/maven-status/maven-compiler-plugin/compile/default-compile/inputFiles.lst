@@ -1,4 +1,5 @@
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\config\CorsConfig.java
+E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\config\JobDataInitializer.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\config\OpenAPIConfig.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\controller\JobController.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\dto\CreateJobRequest.java
@@ -6,6 +7,7 @@ E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\dto\JobResp
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\dto\UpdateJobRequest.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\entity\EmploymentType.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\entity\Job.java
+E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\entity\JobDomains.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\entity\JobStatus.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\entity\WorkMode.java
 E:\TalentPulse\backend\job-service\src\main\java\com\talentpulse\job\exception\ErrorResponse.java

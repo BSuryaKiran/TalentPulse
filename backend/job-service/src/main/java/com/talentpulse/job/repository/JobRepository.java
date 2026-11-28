@@ -24,13 +24,19 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     List<Job> findByRecruiterEmailAndStatus(String recruiterEmail, JobStatus status);
 
+    List<Job> findByDomainRole(String domainRole);
+
+    List<Job> findByStatusAndDomainRole(JobStatus status, String domainRole);
+
     @Query("SELECT j FROM Job j WHERE j.status = :status AND " +
+           "(:domainRole IS NULL OR :domainRole = '' OR LOWER(j.domainRole) = LOWER(:domainRole)) AND " +
            "(:keyword IS NULL OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.companyName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
            "(:location IS NULL OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%'))) AND " +
            "(:workMode IS NULL OR j.workMode = :workMode) AND " +
            "(:employmentType IS NULL OR j.employmentType = :employmentType)")
     Page<Job> searchJobs(
             @Param("status") JobStatus status,
+            @Param("domainRole") String domainRole,
             @Param("keyword") String keyword,
             @Param("location") String location,
             @Param("workMode") WorkMode workMode,

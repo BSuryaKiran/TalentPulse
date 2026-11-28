@@ -46,6 +46,7 @@ public class JobServiceImpl implements JobService {
         Job job = new Job();
         job.setTitle(request.getTitle());
         job.setCompanyName(request.getCompanyName());
+        job.setDomainRole(request.getDomainRole());
         job.setDescription(request.getDescription());
         job.setEmploymentType(EmploymentType.fromString(request.getEmploymentType()));
         job.setWorkMode(WorkMode.fromString(request.getWorkMode()));
@@ -85,7 +86,29 @@ public class JobServiceImpl implements JobService {
     @Override
     @Transactional(readOnly = true)
     public List<JobResponse> getActiveJobs() {
+        return getActiveJobs(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<JobResponse> getActiveJobs(String domain) {
+        if (domain != null && !domain.trim().isEmpty()) {
+            return jobRepository.findByStatusAndDomainRole(JobStatus.ACTIVE, domain.trim()).stream()
+                    .map(JobResponse::fromEntity)
+                    .collect(Collectors.toList());
+        }
         return jobRepository.findByStatus(JobStatus.ACTIVE).stream()
+                .map(JobResponse::fromEntity)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<JobResponse> getJobsByDomain(String domain) {
+        if (domain == null || domain.trim().isEmpty()) {
+            return getActiveJobs();
+        }
+        return jobRepository.findByDomainRole(domain.trim()).stream()
                 .map(JobResponse::fromEntity)
                 .collect(Collectors.toList());
     }
@@ -129,6 +152,9 @@ public class JobServiceImpl implements JobService {
 
         job.setTitle(request.getTitle());
         job.setCompanyName(request.getCompanyName());
+        if (request.getDomainRole() != null && !request.getDomainRole().trim().isEmpty()) {
+            job.setDomainRole(request.getDomainRole().trim());
+        }
         job.setDescription(request.getDescription());
         job.setEmploymentType(EmploymentType.fromString(request.getEmploymentType()));
         job.setWorkMode(WorkMode.fromString(request.getWorkMode()));

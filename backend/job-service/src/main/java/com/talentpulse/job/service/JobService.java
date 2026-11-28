@@ -13,6 +13,10 @@ public interface JobService {
 
     List<JobResponse> getActiveJobs();
 
+    List<JobResponse> getActiveJobs(String domain);
+
+    List<JobResponse> getJobsByDomain(String domain);
+
     JobResponse getJobById(Long id);
 
     List<JobResponse> getRecruiterJobs(String recruiterEmail, Long recruiterId);

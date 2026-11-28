@@ -14,6 +14,8 @@ public class UpdateJobRequest {
     @NotBlank(message = "Company name is required")
     private String companyName;
 
+    private String domainRole;
+
     @NotBlank(message = "Job description is required")
     private String description;
 
@@ -62,6 +64,14 @@ public class UpdateJobRequest {
 
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
+    }
+
+    public String getDomainRole() {
+        return domainRole;
+    }
+
+    public void setDomainRole(String domainRole) {
+        this.domainRole = domainRole;
     }
 
     public String getDescription() {

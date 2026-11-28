@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { getJobs } from '../../data/jobs';
+import { getJobs, JOB_DOMAINS } from '../../data/jobs';
 import jobService from '../../services/jobService';
 import JobCard from '../../components/job/JobCard';
 import JobSearch from '../../components/job/JobSearch';
@@ -25,6 +25,7 @@ const Jobs = () => {
 
   // Filter state
   const [filters, setFilters] = useState({
+    domain: '',
     location: '',
     employmentTypes: [],
     experienceLevels: [],
@@ -42,6 +43,7 @@ const Jobs = () => {
   const resetFilters = () => {
     setSearchTerm('');
     setFilters({
+      domain: '',
       location: '',
       employmentTypes: [],
       experienceLevels: [],
@@ -51,18 +53,24 @@ const Jobs = () => {
   // Filter logic combining search term and multi-select filters
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
-      // Search term matching (Title, Skill, Company)
+      // Search term matching (Title, Skill, Company, Domain)
       if (searchTerm.trim()) {
         const query = searchTerm.toLowerCase().trim();
         const matchesTitle = job.title.toLowerCase().includes(query);
-        const matchesCompany = job.company.toLowerCase().includes(query);
-        const matchesSkill = job.skills.some((skill) =>
+        const matchesCompany = (job.company || job.companyName || '').toLowerCase().includes(query);
+        const matchesDomain = (job.domainRole || '').toLowerCase().includes(query);
+        const matchesSkill = Array.isArray(job.skills) && job.skills.some((skill) =>
           skill.toLowerCase().includes(query)
         );
 
-        if (!matchesTitle && !matchesCompany && !matchesSkill) {
+        if (!matchesTitle && !matchesCompany && !matchesDomain && !matchesSkill) {
           return false;
         }
+      }
+
+      // Domain / Role Filter
+      if (filters.domain && job.domainRole && job.domainRole !== filters.domain) {
+        return false;
       }
 
       // Location Filter
@@ -117,6 +125,7 @@ const Jobs = () => {
             filters={filters}
             setFilters={setFilters}
             resetFilters={resetFilters}
+            domains={JOB_DOMAINS}
             locations={locationOptions}
             employmentTypes={employmentTypeOptions}
             experienceLevels={experienceLevelOptions}

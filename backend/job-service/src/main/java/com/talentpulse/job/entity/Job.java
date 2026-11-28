@@ -24,6 +24,9 @@ public class Job {
     @Column(name = "company_name", nullable = false)
     private String companyName;
 
+    @Column(name = "domain_role")
+    private String domainRole;
+
     @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
 
@@ -120,6 +123,14 @@ public class Job {
 
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
+    }
+
+    public String getDomainRole() {
+        return domainRole;
+    }
+
+    public void setDomainRole(String domainRole) {
+        this.domainRole = domainRole;
     }
 
     public String getDescription() {

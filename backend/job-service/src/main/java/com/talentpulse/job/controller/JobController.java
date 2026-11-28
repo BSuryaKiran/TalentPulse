@@ -27,11 +27,23 @@ public class JobController {
     /**
      * GET /jobs
      * Public/Candidate endpoint to browse active job listings.
+     * Supports optional ?domain=... filter parameter.
      */
     @GetMapping
-    public ResponseEntity<List<JobResponse>> getActiveJobs() {
-        List<JobResponse> activeJobs = jobService.getActiveJobs();
+    public ResponseEntity<List<JobResponse>> getActiveJobs(@RequestParam(required = false) String domain) {
+        List<JobResponse> activeJobs = (domain != null && !domain.trim().isEmpty())
+                ? jobService.getActiveJobs(domain)
+                : jobService.getActiveJobs();
         return ResponseEntity.ok(activeJobs);
+    }
+
+    /**
+     * GET /jobs/domains
+     * Retrieve the predefined list of industry domains/roles.
+     */
+    @GetMapping("/domains")
+    public ResponseEntity<String[]> getJobDomains() {
+        return ResponseEntity.ok(com.talentpulse.job.entity.JobDomains.ALL_DOMAINS);
     }
 
     /**

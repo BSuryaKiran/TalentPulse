@@ -26,7 +26,25 @@ const JobCard = ({ job }) => {
         </div>
         <div className="job-header-info">
           <h3 className="job-card-title">{title}</h3>
-          <p className="job-card-company">{company}</p>
+          <p className="job-card-company">
+            {company}
+            {job.domainRole && (
+              <span
+                style={{
+                  marginLeft: '0.5rem',
+                  fontSize: '0.75rem',
+                  padding: '0.125rem 0.5rem',
+                  borderRadius: '9999px',
+                  backgroundColor: '#f1f5f9',
+                  color: '#475569',
+                  fontWeight: 500,
+                  display: 'inline-block',
+                }}
+              >
+                {job.domainRole}
+              </span>
+            )}
+          </p>
         </div>
       </div>
 
