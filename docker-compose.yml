@@ -1,0 +1,165 @@
+services:
+  # =========================================================================
+  # 1. MySQL Database Service
+  # =========================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: talentpulse-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 2. Eureka Service Discovery Server
+  # =========================================================================
+  eureka-server:
+    build:
+      context: ./backend/eureka-server
+      dockerfile: Dockerfile
+    container_name: talentpulse-eureka
+    restart: always
+    ports:
+      - "8761:8761"
+    environment:
+      - SERVER_PORT=8761
+      - EUREKA_INSTANCE_HOSTNAME=eureka-server
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 3. Authentication & Profile Microservice
+  # =========================================================================
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: Dockerfile
+    container_name: talentpulse-auth
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=talentpulse_auth
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 4. Job Requisition Microservice
+  # =========================================================================
+  job-service:
+    build:
+      context: ./backend/job-service
+      dockerfile: Dockerfile
+    container_name: talentpulse-jobs
+    restart: always
+    ports:
+      - "8083:8083"
+    environment:
+      - SERVER_PORT=8083
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=talentpulse_jobs
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 5. Application Tracking Microservice
+  # =========================================================================
+  application-service:
+    build:
+      context: ./backend/application-service
+      dockerfile: Dockerfile
+    container_name: talentpulse-applications
+    restart: always
+    ports:
+      - "8084:8084"
+    environment:
+      - SERVER_PORT=8084
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=talentpulse_applications
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 6. Spring Cloud API Gateway
+  # =========================================================================
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: talentpulse-gateway
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_PORT=8080
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+    depends_on:
+      - eureka-server
+      - auth-service
+      - job-service
+      - application-service
+    networks:
+      - talentpulse-net
+
+  # =========================================================================
+  # 7. Frontend (React + Vite + Nginx)
+  # =========================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: talentpulse-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - talentpulse-net
+
+networks:
+  talentpulse-net:
+    driver: bridge
+
+volumes:
+  mysql_data:

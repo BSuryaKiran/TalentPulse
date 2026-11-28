@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+target/
+**/target/
+dist/
+**/dist/
+
+# Logs & Environment
+*.log
+.env
+.env.local
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.iml
+.metadata/
+*.bak*
+
+# Terraform local state and secrets (DO NOT COMMIT SECRETS)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+# .dockerignore
+**/.git
+**/.gitignore
+**/node_modules
+**/dist
+**/.vscode
+**/.idea
+**/target
+**/*.log
+**/.env
+docker/mysql_data/

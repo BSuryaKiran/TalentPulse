@@ -3,7 +3,7 @@ import axios from 'axios';
 // Central API Gateway Entry Point (Proxied via Vite dev server or direct to Port 8080)
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  (typeof window !== 'undefined' && window.location.port === '5173' ? '' : 'http://localhost:8080');
+  (typeof window !== 'undefined' && (window.location.port === '5173' || window.location.port === '80' || window.location.port === '') ? '' : 'http://localhost:8080');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
