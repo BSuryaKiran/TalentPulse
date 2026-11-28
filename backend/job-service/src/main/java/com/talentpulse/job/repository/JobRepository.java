@@ -25,7 +25,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     List<Job> findByRecruiterEmailAndStatus(String recruiterEmail, JobStatus status);
 
     @Query("SELECT j FROM Job j WHERE j.status = :status AND " +
-           "(:keyword IS NULL OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.company) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.skills) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
+           "(:keyword IS NULL OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.companyName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
            "(:location IS NULL OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%'))) AND " +
            "(:workMode IS NULL OR j.workMode = :workMode) AND " +
            "(:employmentType IS NULL OR j.employmentType = :employmentType)")
