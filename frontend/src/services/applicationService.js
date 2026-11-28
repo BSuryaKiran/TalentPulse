@@ -125,13 +125,31 @@ export const mapApplicationFromBackend = (data) => {
     salary: '$110,000 - $140,000',
     // Structure used by recruiter applicant cards
     candidate: {
+      id: data.candidateId ? String(data.candidateId) : 'cand-1',
       fullName: data.candidateName || 'Candidate',
       email: data.candidateEmail || '',
       phone: '+1 (555) 234-5678',
-      location: 'San Francisco, CA',
-      skills: ['React', 'JavaScript', 'Spring Boot', 'SQL', 'REST APIs'],
-      experience: '3+ Years',
-      currentRole: 'Software Engineer',
+      location: 'San Francisco, CA (Remote)',
+      summary: data.notes || data.coverLetter || 'Experienced software professional with demonstrated hands-on technical proficiency.',
+      skills: ['Java', 'Spring Boot', 'React', 'SQL', 'Microservices', 'REST APIs'],
+      experience: [
+        {
+          id: 'exp-1',
+          title: data.jobTitle ? `${data.jobTitle} Candidate` : 'Software Engineer',
+          company: data.companyName || 'Technology Solutions',
+          period: '2023 - Present',
+          description: data.notes || data.coverLetter || 'Full stack application development, REST API design, and system integration.',
+        },
+      ],
+      education: [
+        {
+          id: 'edu-1',
+          degree: 'Bachelor of Technology in Computer Science',
+          institution: 'University / Institute of Technology',
+          year: '2019 - 2023',
+        },
+      ],
+      currentRole: data.jobTitle || 'Software Engineer',
     },
   };
 };
@@ -225,8 +243,8 @@ export const applicationService = {
       candidateId: Number(id) || 1,
       candidateEmail: email,
       candidateName: applicationData.candidateName || name || 'Candidate',
-      recruiterId: applicationData.recruiterId ? Number(applicationData.recruiterId) : null,
-      recruiterEmail: applicationData.recruiterEmail || null,
+      recruiterId: applicationData.recruiterId ? Number(applicationData.recruiterId) : 7,
+      recruiterEmail: applicationData.recruiterEmail || 'recruiter@talentpulse.com',
       resumeReference:
         applicationData.resumeName ||
         applicationData.resume?.fileName ||
@@ -278,14 +296,13 @@ export const applicationService = {
         },
       });
 
-      if (Array.isArray(response.data) && response.data.length > 0) {
+      if (Array.isArray(response.data)) {
         return response.data.map(mapApplicationFromBackend);
       }
-      // If backend DB is empty, use initial recruiter applicants
-      return (INITIAL_RECRUITER_APPLICANTS || []).map(mapApplicationFromBackend);
+      return [];
     } catch (error) {
-      console.warn('Application Service /applications/recruiter unreachable, using mock data:', error.message);
-      return getMockApplicants(userOrEmail);
+      console.warn('Application Service /applications/recruiter error:', error.message);
+      throw new Error(formatApiError(error, 'Failed to retrieve applicants from server.'));
     }
   },
 

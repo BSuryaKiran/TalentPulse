@@ -37,6 +37,16 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     List<Application> findByRecruiterEmailAndStatus(String recruiterEmail, ApplicationStatus status);
 
+    @Query("SELECT a FROM Application a WHERE " +
+           "((:recruiterId IS NOT NULL AND a.recruiterId = :recruiterId) OR " +
+           "(:recruiterEmail IS NOT NULL AND LOWER(a.recruiterEmail) = LOWER(:recruiterEmail))) " +
+           "AND (:status IS NULL OR a.status = :status)")
+    List<Application> findByRecruiterIdOrRecruiterEmail(
+            @Param("recruiterId") Long recruiterId,
+            @Param("recruiterEmail") String recruiterEmail,
+            @Param("status") ApplicationStatus status
+    );
+
     List<Application> findByJobId(Long jobId);
 
     List<Application> findByJobIdAndStatus(Long jobId, ApplicationStatus status);

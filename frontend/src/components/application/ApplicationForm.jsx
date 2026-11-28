@@ -85,6 +85,8 @@ const ApplicationForm = ({ job, isOpen, onClose, onSuccess }) => {
         candidateId: user.id || 'cand-101',
         candidateEmail: user.email,
         candidateName: user.name || profile.fullName || 'Candidate',
+        recruiterEmail: job.recruiterEmail || job.recruiter?.email || 'recruiter@talentpulse.com',
+        recruiterId: job.recruiterId ? Number(job.recruiterId) : (job.recruiter?.id ? Number(job.recruiter?.id) : 7),
         location: job.location || 'Remote',
         employmentType: job.employmentType || 'Full Time',
         workMode: job.workMode || (job.isRemote ? 'Remote' : 'On-Site'),

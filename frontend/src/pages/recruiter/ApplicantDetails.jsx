@@ -97,11 +97,13 @@ const ApplicantDetails = () => {
   }
 
   const candidate = applicant.candidate || {};
-  const initials = (candidate.fullName || 'C')
+  const candName = candidate.fullName || applicant.candidateName || 'Candidate';
+  const initials = candName
     .split(' ')
+    .filter(Boolean)
     .map((n) => n[0])
     .join('')
-    .toUpperCase();
+    .toUpperCase() || 'C';
 
   return (
     <div className="applicant-details-page max-w-5xl mx-auto">
@@ -193,7 +195,7 @@ const ApplicantDetails = () => {
               <h2 className="card-title text-md">Technical Skills & Competencies</h2>
             </div>
             <div className="card-body">
-              {candidate.skills && candidate.skills.length > 0 ? (
+              {Array.isArray(candidate.skills) && candidate.skills.length > 0 ? (
                 <div className="skills-pill-cloud">
                   {candidate.skills.map((sk, idx) => (
                     <span key={idx} className="skill-pill">
@@ -261,16 +263,18 @@ const ApplicantDetails = () => {
               </h2>
             </div>
             <div className="card-body">
-              {candidate.experience && candidate.experience.length > 0 ? (
+              {Array.isArray(candidate.experience) && candidate.experience.length > 0 ? (
                 <div className="candidate-experience-timeline">
                   {candidate.experience.map((exp) => (
-                    <div key={exp.id} className="timeline-exp-item mb-3">
+                    <div key={exp.id || Math.random()} className="timeline-exp-item mb-3">
                       <h3 className="exp-job-title">{exp.title}</h3>
                       <p className="exp-company">{exp.company} &bull; <span className="exp-period">{exp.period}</span></p>
                       {exp.description && <p className="exp-description">{exp.description}</p>}
                     </div>
                   ))}
                 </div>
+              ) : typeof candidate.experience === 'string' && candidate.experience.trim() ? (
+                <p className="job-description-paragraph">{candidate.experience}</p>
               ) : (
                 <p className="text-muted text-sm">No work experience listed.</p>
               )}
@@ -286,15 +290,17 @@ const ApplicantDetails = () => {
               </h2>
             </div>
             <div className="card-body">
-              {candidate.education && candidate.education.length > 0 ? (
+              {Array.isArray(candidate.education) && candidate.education.length > 0 ? (
                 <div className="candidate-education-list">
                   {candidate.education.map((edu) => (
-                    <div key={edu.id} className="edu-item mb-3">
+                    <div key={edu.id || Math.random()} className="edu-item mb-3">
                       <h3 className="edu-degree">{edu.degree}</h3>
                       <p className="edu-institution">{edu.institution} ({edu.year})</p>
                     </div>
                   ))}
                 </div>
+              ) : typeof candidate.education === 'string' && candidate.education.trim() ? (
+                <p className="job-description-paragraph">{candidate.education}</p>
               ) : (
                 <p className="text-muted text-sm">No education history listed.</p>
               )}
@@ -329,14 +335,18 @@ const ApplicantDetails = () => {
                 <h4>Summary</h4>
                 <p className="text-sm">{candidate.summary}</p>
                 <h4 className="mt-3">Skills</h4>
-                <p className="text-sm">{(candidate.skills || []).join(', ')}</p>
+                <p className="text-sm">{(Array.isArray(candidate.skills) ? candidate.skills : []).join(', ')}</p>
                 <h4 className="mt-3">Work Experience</h4>
-                {(candidate.experience || []).map((exp) => (
-                  <div key={exp.id} className="text-left text-xs my-2">
-                    <strong>{exp.title}</strong> at {exp.company} ({exp.period})
-                    <p>{exp.description}</p>
-                  </div>
-                ))}
+                {Array.isArray(candidate.experience) ? (
+                  candidate.experience.map((exp) => (
+                    <div key={exp.id || Math.random()} className="text-left text-xs my-2">
+                      <strong>{exp.title}</strong> at {exp.company} ({exp.period})
+                      <p>{exp.description}</p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-left text-xs my-2">{String(candidate.experience || '3+ Years experience')}</p>
+                )}
               </div>
             </div>
             <div className="modal-footer border-top pt-2">
